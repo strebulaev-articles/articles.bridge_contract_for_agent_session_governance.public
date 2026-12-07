@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge Contract for Agent Session Governance</title>
+<meta name="citation_title" content="Bridge Contract for Agent Session Governance">
+<meta name="citation_author" content="Strebulaev, Sergei A.">
+<meta name="citation_publication_date" content="2026/11/26">
+<meta name="citation_online_date" content="2026/11/26">
+<meta name="citation_doi" content="10.5281/zenodo.24409592">
+<meta name="citation_pdf_url" content="https://strebulaev-articles.github.io/articles.bridge_contract_for_agent_session_governance.public/paper.pdf">
+<meta name="citation_abstract" content="Existing agent protocols --- the Agent Transfer Protocol (AGTP), the Governance Audit Record (GAR) and the Protocol for Agent Communication Exchange (PACE) --- define transport, audit and resumption semantics for agent sessions, but, in the versions read, none defines what an intermediate bridge MUST do when the client is detached and the agent keeps executing, or when the human in the loop is unavailable. We argue that the reason is scope rather than oversight; this rests on a reading of those drafts and would weaken if one of them were extended to own these duties. This document defines the Bridge Contract BC = (S, E, R, C): a Session Identity Descriptor, Mandatory Governance Events, a Resume Record that the bridge keeps for itself, and Conformance Criteria. Re-attach is a challenge-response in which the client proves possession of a registered key over a single-use nonce and the last event it saw, and the bridge accepts only a consistent prefix. The log is hash-chained, which detects edits and reordering inside it but not the truncation of its last events without a head held outside the log. The normative model is a product state machine of attachment, human and lifecycle, with invariants I1--I15 and derived timers. The contract complements AGTP, GAR and PACE and does not replace them. Evidence: the product model is checked with TLC on bounded configurations; a conformance suite (T1--T158) and a mutation check in which every MUST invariant except the inspection-only I-SIGN-JWKS has a killed mutant, on a Python bridge; vectors V01--V137 pass on it and on a Rust crate. Both implementations have the same author; no third-party implementation exists. The evidence shows the consistency of one reading of the text, not independent confirmation; the limits are stated in the limitations section and the limitations register.">
+<meta name="citation_language" content="en">
+<meta name="citation_publisher" content="Zenodo">
+<meta name="citation_keywords" content="agent">
+<meta name="citation_keywords" content="bridge contract">
+<meta name="citation_keywords" content="session governance">
+<meta name="citation_keywords" content="AGTP">
+<meta name="citation_keywords" content="GAR">
+<meta name="citation_keywords" content="PACE">
+<meta name="citation_keywords" content="conformance">
+<meta name="citation_keywords" content="session resumption">
+<meta name="citation_keywords" content="specification draft">
+<meta name="description" content="Existing agent protocols --- the Agent Transfer Protocol (AGTP), the Governance Audit Record (GAR) and the Protocol for Agent Communication Exchange (PACE) --- define transport, audit and resumption semantics for agent sessions, but, in the versions read, none defines what an intermediate bridge MUS">
+<meta name="author" content="Sergei A. Strebulaev">
+<link rel="canonical" href="https://strebulaev-articles.github.io/articles.bridge_contract_for_agent_session_governance.public/">
+<link rel="alternate" type="application/pdf" href="https://strebulaev-articles.github.io/articles.bridge_contract_for_agent_session_governance.public/paper.pdf">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Bridge Contract for Agent Session Governance", "headline": "Bridge Contract for Agent Session Governance", "author": [{"@type": "Person", "name": "Sergei A. Strebulaev", "identifier": "https://orcid.org/0009-0006-2710-8910"}], "datePublished": "2026-11-26", "abstract": "Existing agent protocols --- the Agent Transfer Protocol (AGTP), the Governance Audit Record (GAR) and the Protocol for Agent Communication Exchange (PACE) --- define transport, audit and resumption semantics for agent sessions, but, in the versions read, none defines what an intermediate bridge MUST do when the client is detached and the agent keeps executing, or when the human in the loop is unavailable. We argue that the reason is scope rather than oversight; this rests on a reading of those drafts and would weaken if one of them were extended to own these duties. This document defines the Bridge Contract BC = (S, E, R, C): a Session Identity Descriptor, Mandatory Governance Events, a Resume Record that the bridge keeps for itself, and Conformance Criteria. Re-attach is a challenge-response in which the client proves possession of a registered key over a single-use nonce and the last event it saw, and the bridge accepts only a consistent prefix. The log is hash-chained, which detects edits and reordering inside it but not the truncation of its last events without a head held outside the log. The normative model is a product state machine of attachment, human and lifecycle, with invariants I1--I15 and derived timers. The contract complements AGTP, GAR and PACE and does not replace them. Evidence: the product model is checked with TLC on bounded configurations; a conformance suite (T1--T158) and a mutation check in which every MUST invariant except the inspection-only I-SIGN-JWKS has a killed mutant, on a Python bridge; vectors V01--V137 pass on it and on a Rust crate. Both implementations have the same author; no third-party implementation exists. The evidence shows the consistency of one reading of the text, not independent confirmation; the limits are stated in the limitations section and the limitations register.", "keywords": ["agent", "bridge contract", "session governance", "AGTP", "GAR", "PACE", "conformance", "session resumption", "specification draft"], "inLanguage": "en", "identifier": "https://doi.org/10.5281/zenodo.24409592", "sameAs": "https://doi.org/10.5281/zenodo.24409592", "license": "https://creativecommons.org/licenses/by/4.0/", "encoding": {"@type": "MediaObject", "contentUrl": "https://strebulaev-articles.github.io/articles.bridge_contract_for_agent_session_governance.public/paper.pdf", "encodingFormat": "application/pdf"}}</script>
+<style>
+:root{--bg:#fff;--fg:#1b1b1f;--mut:#5b5f6a;--acc:#0b5cad;--bd:#d9dce3;--code:#f4f5f8}
+@media(prefers-color-scheme:dark){:root{--bg:#15161a;--fg:#e6e7ea;--mut:#9a9eab;--acc:#6db3ff;--bd:#2c2f38;--code:#1d1f26}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,serif}
+main{max-width:46rem;margin:0 auto;padding:2rem 16px 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0}h2{font-size:1.15rem;margin-top:2rem;font-family:system-ui,sans-serif}
+.meta{color:var(--mut);font-family:system-ui,sans-serif;font-size:.95rem}
+a{color:var(--acc)}.btn{display:inline-block;padding:.55rem 1rem;border-radius:6px;background:var(--acc);color:var(--bg);text-decoration:none;font-family:system-ui,sans-serif;margin:0 .5rem .5rem 0}
+.btn.alt{background:none;border:1px solid var(--acc);color:var(--acc)}
+pre{background:var(--code);border:1px solid var(--bd);padding:1rem;overflow:auto;font-size:.85rem;border-radius:6px}
+.kw span{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:.1rem .7rem;margin:0 .3rem .3rem 0;font:.85rem system-ui,sans-serif}
+button{font:inherit;font-size:.85rem;padding:.3rem .7rem;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="https://strebulaev-articles.github.io/">All publications</a></p>
+<h1>Bridge Contract for Agent Session Governance</h1>
+<p class="meta">Sergei A. Strebulaev · Independent Researcher<br>
+Published 2026-11-26 · Version 0.10.5 · Preprint · CC BY 4.0</p>
+<p><a class="btn" href="https://strebulaev-articles.github.io/articles.bridge_contract_for_agent_session_governance.public/paper.pdf">Download PDF</a>
+<a class="btn alt" href="https://doi.org/10.5281/zenodo.24409592">Zenodo record · DOI 10.5281/zenodo.24409592</a>
+<a class="btn alt" href="https://github.com/strebulaev-articles/articles.bridge_contract_for_agent_session_governance.public">Source repository</a></p>
+<h2>Abstract</h2>
+<p>Existing agent protocols --- the Agent Transfer Protocol (AGTP), the
+Governance Audit Record (GAR) and the Protocol for Agent Communication
+Exchange (PACE) --- define transport, audit and resumption semantics
+for agent sessions, but, in the versions read, none defines what an intermediate bridge MUST
+do when the client is detached and the agent keeps executing, or when
+the human in the loop is unavailable. We argue that the reason is
+scope rather than oversight; this rests on a reading of those drafts
+and would weaken if one of them were extended to own these duties.</p><p>This document defines the Bridge Contract BC = (S, E, R, C): a Session
+Identity Descriptor, Mandatory Governance Events, a Resume Record that
+the bridge keeps for itself, and Conformance Criteria. Re-attach is a
+challenge-response in which the client proves possession of a
+registered key over a single-use nonce and the last event it saw,
+and the bridge accepts only a consistent prefix. The log is
+hash-chained, which detects edits and reordering inside it but not
+the truncation of its last events without a head held outside the log. The normative model
+is a product state machine of attachment, human and lifecycle, with
+invariants I1--I15 and derived timers. The contract complements
+AGTP, GAR and PACE and does not replace them.</p><p>Evidence: the product model is checked with TLC on bounded
+configurations; a conformance suite (T1--T158) and a mutation check
+in which every MUST invariant except the inspection-only I-SIGN-JWKS has
+a killed mutant, on a Python bridge; vectors V01--V137 pass on it
+and on a Rust crate. Both implementations have the
+same author; no third-party implementation exists. The evidence
+shows the consistency of one reading of the text, not independent
+confirmation; the limits are stated in the limitations section and
+the limitations register.</p>
+<h2>Keywords</h2>
+<p class="kw"><span>agent</span><span>bridge contract</span><span>session governance</span><span>AGTP</span><span>GAR</span><span>PACE</span><span>conformance</span><span>session resumption</span><span>specification draft</span></p>
+<h2>Cite this work</h2>
+<pre id="bib">@misc{strebulaev2026bridge,
+  author    = {Strebulaev, Sergei A.},
+  title     = {Bridge Contract for Agent Session Governance},
+  year      = {2026},
+  version   = {0.10.5},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24409592},
+  url       = {https://doi.org/10.5281/zenodo.24409592}
+}</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('bib').textContent)">Copy BibTeX</button>
+</main>
+</body>
+</html>

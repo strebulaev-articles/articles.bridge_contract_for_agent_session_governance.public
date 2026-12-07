@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://strebulaev-articles.github.io/articles.bridge_contract_for_agent_session_governance.public/sitemap.xml
